@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231468ad'/%3E%3Cpath d='M32 12C24 24 19 31 19 38a13 13 0 0 0 26 0c0-7-5-14-13-26z' fill='%23fff'/%3E%3C/svg%3E">
+<title>ڕاپۆرتی بەنزینخانە</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700&family=Noto+Sans+Arabic:wght@400;600&display=swap">
+<style>
+/* Layout: one narrow column like the paper field slip; zone tints copied from the printed Sulaimani form; a sticky action bar at the bottom for one-thumb use. */
+:root {
+  --bg: #eef2f6; --surface: #ffffff; --fg: #142231; --muted: #586878; --line: #d3dbe4;
+  --accent: #1468ad; --accent-fg: #ffffff;
+  --ok: #1d7a44; --ok-bg: #e2f2e8; --bad: #b3261e; --bad-bg: #fbe5e2;
+  --z1: #dbe9f6; --z2: #f0e2d1; --z3: #dbeae1; --zx: #e6ebf0;
+  --font-display: "Noto Kufi Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
+  --font-body: "Noto Sans Arabic", Tahoma, "Segoe UI", sans-serif;
+  --font-data: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d141b; --surface: #15202a; --fg: #e5ecf2; --muted: #95a6b6; --line: #2a3a48;
+  --accent: #5aa8e4; --accent-fg: #0a1520;
+  --ok: #5fc98c; --ok-bg: #12301f; --bad: #f08a80; --bad-bg: #3a1613;
+  --z1: #17314a; --z2: #3a2c1d; --z3: #1b3a2b; --zx: #22303c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d141b; --surface: #15202a; --fg: #e5ecf2; --muted: #95a6b6; --line: #2a3a48;
+  --accent: #5aa8e4; --accent-fg: #0a1520;
+  --ok: #5fc98c; --ok-bg: #12301f; --bad: #f08a80; --bad-bg: #3a1613;
+  --z1: #17314a; --z2: #3a2c1d; --z3: #1b3a2b; --zx: #22303c; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 560px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 140px; display: grid; gap: 18px; }
+header { display: grid; gap: 4px; }
+h1 { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.3; margin: 0; text-wrap: balance; }
+.today { color: var(--muted); font-size: .95rem; }
+.today b { color: var(--fg); font-family: var(--font-data); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
+h2 { font-family: var(--font-display); font-size: 1.05rem; margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+h2 .step { color: var(--muted); font-family: var(--font-body); font-size: .85rem; font-weight: 600; }
+label.lbl { font-size: .9rem; color: var(--muted); }
+select, input[type="text"], input[type="date"], textarea {
+  width: 100%; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 46px; }
+textarea { min-height: 70px; resize: vertical; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.zone { display: grid; gap: 8px; }
+.zone-name { font-size: .85rem; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line); background: var(--zx); }
+.swatch.z1 { background: var(--z1); } .swatch.z2 { background: var(--z2); } .swatch.z3 { background: var(--z3); }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.chip { font: inherit; text-align: right; cursor: pointer; color: var(--fg); background: var(--zx); border: 2px solid transparent; border-radius: 10px; padding: 8px 10px; min-height: 48px; display: grid; align-content: center; gap: 0; position: relative; }
+.chip.z1 { background: var(--z1); } .chip.z2 { background: var(--z2); } .chip.z3 { background: var(--z3); }
+.chip .hint { font-size: .75rem; color: var(--muted); line-height: 1.3; }
+.chip[aria-pressed="true"] { border-color: var(--accent); font-weight: 700; box-shadow: 0 0 0 2px var(--accent) inset; }
+.chip .no { position: absolute; inset-inline-start: 6px; top: 4px; font-size: .75rem; font-weight: 700; color: var(--accent); font-family: var(--font-data); }
+.checks { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; }
+.row .name { font-weight: 600; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg button { font: inherit; font-size: 1.05rem; cursor: pointer; border: 0; background: var(--surface); color: var(--muted); min-width: 64px; min-height: 46px; padding: 0 10px; }
+.seg button + button { border-inline-start: 1px solid var(--line); }
+.seg button[aria-pressed="true"].yes { background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+.seg button[aria-pressed="true"].no { background: var(--bad-bg); color: var(--bad); font-weight: 700; }
+.reason { grid-column: 1 / -1; }
+.days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.day { font: inherit; cursor: pointer; border: 2px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 10px; min-height: 52px; padding: 4px; display: grid; align-content: center; justify-items: center; line-height: 1.25; }
+.day small { font-family: var(--font-data); font-size: .72rem; color: var(--muted); direction: ltr; }
+.day[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); font-weight: 700; }
+.other { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; }
+pre.out { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--font-body); font-size: 1rem; line-height: 1.8; background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 12px; direction: rtl; unicode-bidi: plaintext; }
+.missing { color: var(--bad); font-size: .9rem; min-height: 1.4em; }
+.bar { position: fixed; inset: auto 0 0 0; background: var(--surface); border-top: 1px solid var(--line); padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); z-index: 5; }
+.bar-in { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1.4fr 1fr; gap: 8px; }
+.btn { font: inherit; font-weight: 700; cursor: pointer; border-radius: 12px; min-height: 52px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; padding: 0 8px; text-align: center; line-height: 1.2; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-weight: 600; z-index: 6; }
+.note { color: var(--muted); font-size: .85rem; margin: 0; }
+/* two parts of the page: the visit report and the samples taken to the lab (19/12/2026) */
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 6px; }
+.mode { font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; min-height: 48px; background: transparent; color: var(--muted); }
+.mode[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.picked { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.picked li { display: grid; grid-template-columns: 2em 1fr auto auto; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
+.picked .n { color: var(--muted); font-family: var(--font-data); text-align: center; }
+.picked .nm { font-weight: 600; }
+.kinds { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.kinds button { font: inherit; font-size: .9rem; cursor: pointer; border: 0; background: var(--surface); color: var(--muted); min-height: 44px; min-width: 58px; padding: 0 8px; }
+.kinds button + button { border-inline-start: 1px solid var(--line); }
+.kinds button[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+.del { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--bad); border-radius: 10px; min-width: 44px; min-height: 44px; }
+.empty { color: var(--muted); font-size: .9rem; margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .chip, .day, .seg button, .mode { transition: background-color .12s, border-color .12s; } }
+</style>
+</head>
+<body>
+
+<div class="wrap" dir="rtl" lang="ckb">
+  <header>
+    <h1>ڕاپۆرتی بەنزینخانە</h1>
+    <div class="today">بەرواری ئەمڕۆ: <b id="todayTxt"></b> · دوای پڕکردنەوە کۆپی بکە و لە گرووپ Paste بکە.</div>
+  </header>
+
+  <div class="modes" role="group" aria-label="بەشەکانی پەڕە">
+    <button class="mode" id="modeVisit" type="button" aria-pressed="true">📝 سەردان</button>
+    <button class="mode" id="modeLab" type="button" aria-pressed="false">🧪 نموونە بۆ تاقیگە</button>
+  </div>
+
+  <div id="paneVisit" style="display:grid;gap:18px">
+  <section aria-labelledby="h-st">
+    <h2 id="h-st">بەنزینخانە <span class="step">١</span></h2>
+    <div>
+      <label class="lbl" for="line">خەت</label>
+      <select id="line"></select>
+    </div>
+    <div id="stations" class="zone-list" style="display:grid;gap:14px"></div>
+  </section>
+
+  <section aria-labelledby="h-ck">
+    <h2 id="h-ck">پشکنین <span class="step">٢</span></h2>
+    <div class="checks" id="checks"></div>
+  </section>
+
+  <section aria-labelledby="h-dl">
+    <h2 id="h-dl">کاتی بەنزین هاتن <span class="step">٣</span></h2>
+    <div class="days" id="days"></div>
+    <div class="other">
+      <label class="lbl" for="otherDate">بەروارێکی تر</label>
+      <input type="date" id="otherDate">
+    </div>
+  </section>
+
+  <section aria-labelledby="h-nt">
+    <h2 id="h-nt">تێبینی <span class="step">٤</span></h2>
+    <textarea id="note" placeholder="ئەگەر هیچ نییە، بەتاڵی بهێڵە (دەبێتە 0️⃣)"></textarea>
+  </section>
+
+  <section aria-labelledby="h-pv">
+    <h2 id="h-pv">ئەوەی دەنێردرێت</h2>
+    <pre id="out" class="out"></pre>
+    <div class="missing" id="missing" role="status"></div>
+    <p class="note">«کۆپی» بۆ ژێر وێنەکانە. «WhatsApp» دەقەکە وەک نامەیەکی جیا دەنێرێت، و تۆ گرووپەکە هەڵدەبژێریت.</p>
+  </section>
+  </div>
+
+  <div id="paneLab" style="display:none;gap:18px">
+  <section aria-labelledby="h-ls">
+    <h2 id="h-ls">بەنزینخانەکان <span class="step">١</span></h2>
+    <p class="note">بە ڕیزی نموونەکان دابگرە. دووبارە دادگرتن لای دەبات. لیستەکە تا کۆتایی ئەمڕۆ لەسەر ئەم مۆبایلە دەمێنێتەوە.</p>
+    <div>
+      <label class="lbl" for="labLine">خەت</label>
+      <select id="labLine"></select>
+    </div>
+    <div id="labStations" class="zone-list" style="display:grid;gap:14px"></div>
+  </section>
+
+  <section aria-labelledby="h-lp">
+    <h2 id="h-lp">نموونەکان <span class="step">٢</span></h2>
+    <ul class="picked" id="picked"></ul>
+    <p class="empty" id="pickedEmpty">هێشتا هیچ بەنزینخانەیەک هەڵنەبژێردراوە.</p>
+  </section>
+
+  <section aria-labelledby="h-lt">
+    <h2 id="h-lt">تەسلیمی کێ کرا <span class="step">٣</span></h2>
+    <input type="text" id="labTo" autocomplete="off" placeholder="ناو">
+    <p class="note">لەسەر ئەم مۆبایلە دەمێنێتەوە.</p>
+  </section>
+
+  <section aria-labelledby="h-lo">
+    <h2 id="h-lo">ئەوەی دەنێردرێت</h2>
+    <pre id="labOut" class="out"></pre>
+    <div class="missing" id="labMissing" role="status"></div>
+  </section>
+  </div>
+</div>
+
+<div class="bar" dir="rtl">
+  <div class="bar-in">
+    <button class="btn primary" id="copyBtn" type="button">کۆپی بکە</button>
+    <a class="btn" id="waBtn" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="btn" id="resetBtn" type="button">نوێ</button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const DATA = [{"line":"ناوشاری سلێمانی","groups":[{"label":"بەشی 1","zone":"z1","st":[["ئاکار",""],["بامۆک 3",""],["بناری گۆیژە",""],["سەردەم",""],["ئایە",""],["HM 1","شاری ئارام"],["قەیوانی 2",""],["خاوێن",""],["کاژاو",""],["ژاڵە",""]]},{"label":"بەشی 2","zone":"z2","st":[["حەوایی","دوای مزگەوتی سەڕافە"],["پیشەسازی",""],["قەیوانی 1",""],["چەمی ڕێزان",""],["چوارچرا",""],["بامۆک 1",""],["هەڵەبجە","فاملی مۆڵ"],["هەوار",""],["توی مەلیک",""],["هەڵگورد",""],["قەیوانی 3",""],["دەریا",""],["تاڤگەی سەرچنار",""],["دەروازەی 1",""],["برایەتی 1",""],["چۆمان",""],["پێترا",""],["کارۆس",""],["HM 2","دووڕیانی سەرچنار؟"],["DH","سەروو بەنزینخانەی HM 2"],["بینایی",""],["ئاشتی",""]]}]},{"line":"شارەزوور – پێنجوێن","groups":[{"label":"شارەزوور – پێنجوێن","zone":"","st":[["دەمرکان","عەربەت"],["گەشتیار","قەرەگۆڵ"],["باز","زەڕایەن"],["سەرهەنگ","زەڕایەن"],["شنروێ","سەید سادق"],["سەید سادق",""],["خورماڵ",""],["لهۆن","خورماڵ"],["سیروان",""],["عەدنان","هەڵەبجە"],["شکار","هەڵەبجە"],["کانی پانکە",""],["ناڵپارێز",""],["ئاسیا","پێنجوێن"],["پێنجوێن","پێنجوێن، تەنیشت پارکەکە"],["ئاڵا","پێنجوێن، دەرچەی پێنجوێن"],["ئاسان","عەربەت – لە گەڕانەوەدا دەکرێت"],["شاهۆ",""]]}]},{"line":"تاسڵوجە – چەمچەماڵ","groups":[{"label":"تاسڵوجە – چەمچەماڵ","zone":"","st":[["دەروازەی 2","تاسڵوجە، پشت سەیتەرەکە"],["تەیناڵ",""],["ڕێدین","تەکیە، پاش پردەکە"],["زمناکۆ","چەمچەماڵ"],["پاریس","چەمچەماڵ، ئاوەرەکان"],["بانی مەقان",""],["کاروان","چەمچەماڵ"],["ڕێناس","چەمچەماڵ"],["لوتکەی چۆمان","چەمچەماڵ"],["خۆشی","چەمچەماڵ"],["چەمچەماڵ",""],["هەڵۆ","چەمچەماڵ"],["هەرکۆ","تەکیە"],["سەرکۆ","کانی شەیتان"],["ئالان","بازیان، گوپاڵە"],["دڵشاد","بازیان"],["ئایندە","چەمچەماڵ"]]}]},{"line":"کەلار – گەرمیان","groups":[{"label":"کەلار – گەرمیان","zone":"","st":[["کارا","دەربەندیخان"],["چیا ئۆیل","دەربەندیخان"],["دیاری (گەرمیان)","باوەنوور؟"],["کەلار ئۆیل","کەلار، ئەوبەر"],["کەیوان","کەلار، ئەوبەر"],["ڕاما","کەلار"],["باوان","کەلار"],["وەفا","کفری"],["ئەیوب","کەلار"],["برایان","کەلار"],["شار (گەرمیان)","کەلار"],["شێروانە","کەلار"],["مرواری","کەلار"],["خانەقین","کەلار، ساڵح ئاغا؟"]]}]},{"line":"قەڵادزێ","groups":[{"label":"قەڵادزێ","zone":"","st":[["قەندیل","سەنگەسەر"],["کانی","سەنگەسەر"],["دەرگەڵە","ژاراوە"],["ئاکام","ژاراوە"],["ژاراوە",""],["شاهۆز","قەڵادزێ"],["شازاد","قەڵادزێ"],["قەڵادزێ",""],["پشدەر","قەڵادزێ، نزیک شازاد"],["پێشەنگ","قەڵادزێ"]]}]},{"line":"ڕانیە","groups":[{"label":"ڕانیە","zone":"","st":[["محەمەد","خەلەکان"],["خەلەکان",""],["حەیدەر","حاجی ئاوا، قەرنی ئاغا"],["کاروخ","چوار قوڕنە"],["ئەستێرە","چوار قوڕنە"],["سەلام","چوار قوڕنە"],["حاجی ئاوا",""],["ماکۆک","سەرچاوە"],["شار (ڕانیە)","حاجی ئاوا"],["قەیوانی 4","چوار قوڕنە"],["ڕانیە",""],["فام ئۆیل","ڕانیە"],["سەرکەپکان","ڕانیە"],["کۆڤان","ڕانیە"],["پاشا پاوەر","ڕانیە"],["چوارقوڕنە","چوار قوڕنە"],["مۆدێرن","چوار قوڕنە، سەری ڕێی چوارقوڕنە – ڕانیە"]]}]},{"line":"تاسڵوجە – دوکان","groups":[{"label":"تاسڵوجە – دوکان","zone":"","st":[["شاد","تاسڵوجە"],["کۆکار","کەلاوانان"],["ڕۆمان","زێوێ"],["کۆتەڵ",""],["دوکان",""],["دیاری (دوکان)","دوکان"],["بامۆک 5","کۆتەڵ"],["پیرە مەگروون",""]]}]},{"line":"شارباژێڕ – مێرگەپان","groups":[{"label":"شارباژێڕ – مێرگەپان","zone":"","st":[["سیتەکی نوێ","سیتەک"],["سانکۆ","سیتەک"],["تەگەران",""],["شارباژێڕ",""],["مێرگەپان",""],["زاموا","خێوەتە"],["هێمن","خێوەتە"]]}]},{"line":"قەرەداغ","groups":[{"label":"قەرەداغ","zone":"","st":[["ئاسۆ","قەرەداغ"]]}]}];
+const pad = n => String(n).padStart(2, "0");
+const fmt = d => d.getFullYear() + "/" + pad(d.getMonth() + 1) + "/" + pad(d.getDate());
+const dmy = d => pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear();
+const daysAgo = k => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - k); return d; };
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+                del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+
+const state = { line: null, station: null, checks: { total: true, dip: true, sample: true },
+                reasons: { total: "", dip: "", sample: "" }, delivery: null, note: "" };
+const CHECKS = [["total", "تۆتاڵ"], ["dip", "زەرعی تانکی"], ["sample", "نموونە"]];
+const DAYS = [[0, "ئەمڕۆ"], [1, "دوێنێ"], [2, "پێرێ"], [3, "3 ڕۆژ لەمەوبەر"], [4, "4 ڕۆژ لەمەوبەر"], ["?", "نەزانراو"]];
+const $ = id => document.getElementById(id);
+let mode = store.get("fox-mode") === "lab" ? "lab" : "visit";
+
+function buildLines() {
+  const sel = $("line");
+  DATA.forEach((l, i) => { const o = document.createElement("option"); o.value = String(i); o.textContent = l.line; sel.appendChild(o); });
+  const saved = store.get("fox-line");
+  const idx = DATA.findIndex(l => l.line === saved);
+  sel.value = String(idx >= 0 ? idx : 0);
+  state.line = DATA[Number(sel.value)].line;
+  sel.addEventListener("change", () => { state.line = DATA[Number(sel.value)].line; state.station = null; store.set("fox-line", state.line); buildStations(); render(); });
+}
+function buildStations() {
+  const box = $("stations"); box.innerHTML = "";
+  const L = DATA.find(l => l.line === state.line);
+  L.groups.forEach(g => {
+    const z = document.createElement("div"); z.className = "zone";
+    if (L.groups.length > 1) {
+      const t = document.createElement("div"); t.className = "zone-name";
+      t.innerHTML = '<span class="swatch ' + g.zone + '"></span>'; t.append(g.label); z.appendChild(t);
+    }
+    const grid = document.createElement("div"); grid.className = "chips";
+    g.st.forEach(([name, hint]) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip " + (g.zone || "");
+      b.setAttribute("aria-pressed", String(state.station === name));
+      b.append(name);
+      if (hint) { const s = document.createElement("span"); s.className = "hint"; s.textContent = hint; b.appendChild(s); }
+      b.addEventListener("click", () => { state.station = name; box.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c === b))); render(); });
+      grid.appendChild(b);
+    });
+    z.appendChild(grid); box.appendChild(z);
+  });
+}
+function buildChecks() {
+  const box = $("checks");
+  CHECKS.forEach(([key, label]) => {
+    const row = document.createElement("div"); row.className = "row";
+    row.innerHTML = '<span class="name"></span><div class="seg" role="group"><button type="button" class="yes">✅</button><button type="button" class="no">❌</button></div>';
+    row.querySelector(".name").textContent = label;
+    row.querySelector(".seg").setAttribute("aria-label", label);
+    const yes = row.querySelector(".yes"), no = row.querySelector(".no");
+    yes.setAttribute("aria-label", label + " کرا"); no.setAttribute("aria-label", label + " نەکرا");
+    const reason = document.createElement("input"); reason.type = "text"; reason.id = "reason-" + key; reason.className = "reason";
+    reason.placeholder = "هۆکار (بۆ نموونە: باران، کلیل نەبوو)"; reason.hidden = true;
+    reason.addEventListener("input", () => { state.reasons[key] = reason.value.trim(); render(); });
+    const sync = () => { yes.setAttribute("aria-pressed", String(state.checks[key])); no.setAttribute("aria-pressed", String(!state.checks[key])); reason.hidden = state.checks[key]; };
+    yes.addEventListener("click", () => { state.checks[key] = true; sync(); render(); });
+    no.addEventListener("click", () => { state.checks[key] = false; sync(); render(); reason.focus(); });
+    row.appendChild(reason); box.appendChild(row); row._sync = sync; sync();
+  });
+}
+function buildDays() {
+  const box = $("days");
+  DAYS.forEach(([k, label]) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "day"; b.dataset.k = String(k);
+    b.append(label);
+    if (k !== "?") { const s = document.createElement("small"); s.textContent = fmt(daysAgo(k)); b.appendChild(s); }
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => { state.delivery = (k === "?") ? "نەزانراو" : fmt(daysAgo(k)); $("otherDate").value = ""; markDays(String(k)); render(); });
+    box.appendChild(b);
+  });
+  $("otherDate").addEventListener("change", e => {
+    const v = e.target.value; if (!v) return;
+    const [y, m, d] = v.split("-"); state.delivery = y + "/" + m + "/" + d; markDays(null); render();
+  });
+}
+function markDays(k) { document.querySelectorAll(".day").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k))); }
+
+function text() {
+  const c = key => state.checks[key] ? "✅" : ("❌" + (state.reasons[key] ? " " + state.reasons[key] : ""));
+  return [
+    "بەروار : " + fmt(new Date()),
+    "بەنزین خانە : " + (state.station || "—"),
+    "تۆتاڵ : " + c("total"),
+    "زەرعی تانکی : " + c("dip"),
+    "نموونە : " + c("sample"),
+    "کاتی بەنزین هاتن : " + (state.delivery || "—"),
+    "تێبینی : " + (state.note.trim() || "0️⃣"),
+  ].join("\n");
+}
+
+/* ---------- 🧪 samples taken to the lab (19/12/2026) ----------
+   The stations in the order the samples were tapped; each sample is the station's ordinary fuel, its «محسن», or both.
+   The list stays on this phone until the day changes or «نوێ» is pressed. Nothing is sent anywhere by the page. */
+const LAB_KEY = "fox-lab-list", lab = { line: null, items: [], day: fmt(new Date()) };
+function labLoad() {
+  try { const o = JSON.parse(store.get(LAB_KEY) || "null");
+    if (o && o.day === fmt(new Date()) && Array.isArray(o.items)) lab.items = o.items.filter(x => x && typeof x.name === "string" && (x.n || x.m)).map(x => ({ name: x.name, n: !!x.n, m: !!x.m })); } catch (e) {}
+}
+function labSave() { if (lab.items.length) store.set(LAB_KEY, JSON.stringify({ day: fmt(new Date()), items: lab.items })); else store.del(LAB_KEY); }
+function buildLabLines() {
+  const sel = $("labLine");
+  DATA.forEach((l, i) => { const o = document.createElement("option"); o.value = String(i); o.textContent = l.line; sel.appendChild(o); });
+  const saved = store.get("fox-lab-line") || store.get("fox-line");
+  const idx = DATA.findIndex(l => l.line === saved);
+  sel.value = String(idx >= 0 ? idx : 0);
+  lab.line = DATA[Number(sel.value)].line;
+  sel.addEventListener("change", () => { lab.line = DATA[Number(sel.value)].line; store.set("fox-lab-line", lab.line); buildLabStations(); });
+}
+function buildLabStations() {
+  const box = $("labStations"); box.innerHTML = "";
+  const L = DATA.find(l => l.line === lab.line);
+  L.groups.forEach(g => {
+    const z = document.createElement("div"); z.className = "zone";
+    if (L.groups.length > 1) {
+      const t = document.createElement("div"); t.className = "zone-name";
+      t.innerHTML = '<span class="swatch ' + g.zone + '"></span>'; t.append(g.label); z.appendChild(t);
+    }
+    const grid = document.createElement("div"); grid.className = "chips";
+    g.st.forEach(([name, hint]) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip " + (g.zone || "");
+      const i = lab.items.findIndex(x => x.name === name);
+      b.setAttribute("aria-pressed", String(i >= 0));
+      b.append(name);
+      if (hint) { const s = document.createElement("span"); s.className = "hint"; s.textContent = hint; b.appendChild(s); }
+      if (i >= 0) { const s = document.createElement("span"); s.className = "no"; s.textContent = String(i + 1); b.appendChild(s); }
+      b.addEventListener("click", () => {
+        const j = lab.items.findIndex(x => x.name === name);
+        if (j >= 0) lab.items.splice(j, 1); else lab.items.push({ name, n: true, m: false });
+        labChanged();
+      });
+      grid.appendChild(b);
+    });
+    z.appendChild(grid); box.appendChild(z);
+  });
+}
+function buildPicked() {
+  const ul = $("picked"); ul.innerHTML = "";
+  lab.items.forEach((x, i) => {
+    const li = document.createElement("li");
+    const n = document.createElement("span"); n.className = "n"; n.textContent = String(i + 1);
+    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = x.name;
+    const k = document.createElement("div"); k.className = "kinds"; k.setAttribute("role", "group"); k.setAttribute("aria-label", "جۆری نموونەی " + x.name);
+    [["n", "ئاسایی"], ["m", "محسن"]].forEach(([key, label]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", String(x[key]));
+      b.addEventListener("click", () => { const other = key === "n" ? "m" : "n"; if (x[key] && !x[other]) return; x[key] = !x[key]; labChanged(); });
+      k.appendChild(b);
+    });
+    const del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = "✕"; del.setAttribute("aria-label", "لابردنی " + x.name);
+    del.addEventListener("click", () => { lab.items.splice(i, 1); labChanged(); });
+    li.append(n, nm, k, del); ul.appendChild(li);
+  });
+  $("pickedEmpty").hidden = lab.items.length > 0;
+}
+function labLines() { return lab.items.flatMap(x => (x.n ? [x.name] : []).concat(x.m ? [x.name + " محسن"] : [])); }
+function labText() {
+  const to = $("labTo").value.trim();
+  return ["بەرواری " + dmy(new Date()), "نموونەی بەنزین خانەکانی"].concat(labLines(), ["تەسلیمی " + (to || "…") + " کرا"]).join("\n");
+}
+function labChanged() { labSave(); buildLabStations(); buildPicked(); render(); }
+
+function render() {
+  $("todayTxt").textContent = fmt(new Date());
+  const isLab = mode === "lab";
+  $("paneVisit").style.display = isLab ? "none" : "grid"; $("paneLab").style.display = isLab ? "grid" : "none";
+  $("modeVisit").setAttribute("aria-pressed", String(!isLab)); $("modeLab").setAttribute("aria-pressed", String(isLab));
+  let t, miss = [];
+  if (isLab) {
+    t = labText(); $("labOut").textContent = t;
+    if (!lab.items.length) miss.push("بەنزینخانە");
+    if (!$("labTo").value.trim()) miss.push("تەسلیمی کێ کرا");
+    $("labMissing").textContent = miss.length ? "هێشتا نەنووسراوە: " + miss.join(" و ") : "";
+  } else {
+    t = text(); $("out").textContent = t;
+    if (!state.station) miss.push("بەنزینخانە");
+    if (!state.delivery) miss.push("کاتی بەنزین هاتن");
+    $("missing").textContent = miss.length ? "هێشتا هەڵنەبژێردراوە: " + miss.join(" و ") : "";
+  }
+  const ready = miss.length === 0;
+  $("copyBtn").setAttribute("aria-disabled", String(!ready));
+  const wa = $("waBtn");
+  wa.setAttribute("aria-disabled", String(!ready));
+  wa.href = "https://wa.me/?text=" + encodeURIComponent(t);
+}
+function toast(msg) { const el = $("toast"); el.textContent = msg; el.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => el.hidden = true, 1800); }
+function selectOut() { const r = document.createRange(); r.selectNodeContents(mode === "lab" ? $("labOut") : $("out")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+$("copyBtn").addEventListener("click", () => {
+  if ($("copyBtn").getAttribute("aria-disabled") === "true") return;
+  const t = mode === "lab" ? labText() : text();
+  const ok = () => toast("کۆپی کرا ✓ ئێستا لە WhatsApp Paste بکە");
+  const fail = () => { selectOut(); toast("دەقەکە هەڵبژێردرا، کۆپی بکە"); };
+  try { navigator.clipboard.writeText(t).then(ok, fail); } catch (e) { fail(); }
+});
+$("note").addEventListener("input", e => { state.note = e.target.value; render(); });
+$("labTo").addEventListener("input", e => { store.set("fox-lab-to", e.target.value.trim()); render(); });
+$("modeVisit").addEventListener("click", () => { mode = "visit"; store.set("fox-mode", mode); render(); });
+$("modeLab").addEventListener("click", () => { mode = "lab"; store.set("fox-mode", mode); render(); });
+$("resetBtn").addEventListener("click", () => {
+  if (mode === "lab") {
+    lab.items = []; labChanged();
+    window.scrollTo({ top: 0, behavior: "smooth" }); toast("لیستی نموونەکان بەتاڵ کرایەوە"); return;
+  }
+  state.station = null; state.delivery = null; state.note = "";
+  CHECKS.forEach(([k]) => { state.checks[k] = true; state.reasons[k] = ""; const r = $("reason-" + k); if (r) r.value = ""; });
+  document.querySelectorAll(".row").forEach(r => r._sync && r._sync());
+  $("note").value = ""; $("otherDate").value = ""; markDays(null); buildStations(); render();
+  window.scrollTo({ top: 0, behavior: "smooth" }); toast("ئامادەیە بۆ بەنزینخانەی داهاتوو");
+});
+
+// Keep dates current when the page stays open past midnight (e.g. pinned to the home screen).
+let shownDay = fmt(new Date());
+function refreshDay() {
+  const now = fmt(new Date());
+  if (now === shownDay) return;
+  shownDay = now;
+  document.querySelectorAll(".day").forEach(b => {
+    const s = b.querySelector("small");
+    if (s) s.textContent = fmt(daysAgo(Number(b.dataset.k)));
+  });
+  const sel = document.querySelector('.day[aria-pressed="true"]');
+  if (sel && sel.dataset.k !== "?") { state.delivery = null; markDays(null); }
+  lab.items = []; labSave(); buildLabStations(); buildPicked();     // a new day starts a new list of samples
+  render();
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshDay(); });
+window.addEventListener("focus", refreshDay);
+window.addEventListener("pageshow", refreshDay);
+setInterval(refreshDay, 30000);
+
+$("labTo").value = store.get("fox-lab-to") || "";
+labLoad();
+buildLines(); buildStations(); buildChecks(); buildDays(); buildLabLines(); buildLabStations(); buildPicked(); render();
+</script>
+
+</body>
+</html>
